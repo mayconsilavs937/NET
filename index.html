@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Starlink Mobile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <div class="hero-bg"></div>
+      <section class="mobile-app">
+        <div class="phone-shell">
+          <div class="status-bar">
+            <span id="clockText">09:41</span>
+            <div class="status-icons">
+              <span class="signal-bars"><span></span><span></span><span></span><span></span></span>
+              <span class="battery">92%</span>
+            </div>
+          </div>
+
+          <div class="app-card">
+            <div class="app-header">
+              <div class="brand">
+                <span class="dot"></span>
+                <span class="text">Starlink</span>
+              </div>
+              <span id="phaseChip" class="chip">Cadastro</span>
+            </div>
+
+            <div class="step-strip" aria-hidden="true">
+              <span id="stepCadastro" class="step-badge active">Cadastro</span>
+              <span id="stepLogin" class="step-badge">Login</span>
+              <span id="stepConfig" class="step-badge">Configuração</span>
+              <span id="stepConexao" class="step-badge">Conexão</span>
+            </div>
+
+            <div class="screen-stack">
+              <section id="signupScreen" class="screen active-screen">
+                <div class="screen-copy">
+                  <p class="section-kicker">Bem-vindo</p>
+                  <h1 class="screen-title">Crie seu acesso</h1>
+                  <p class="screen-subtitle">Cadastre nome, e-mail e senha para preparar o aplicativo.</p>
+                </div>
+
+                <form id="signupForm" class="screen-form" novalidate>
+                  <label class="field">
+                    <span>Nome</span>
+                    <input id="signupName" type="text" placeholder="Seu nome completo" autocomplete="name">
+                  </label>
+                  <label class="field">
+                    <span>E-mail</span>
+                    <input id="signupEmail" type="email" placeholder="voce@empresa.com" autocomplete="email">
+                  </label>
+                  <label class="field">
+                    <span>Senha</span>
+                    <input id="signupPassword" type="password" placeholder="Crie uma senha segura" autocomplete="new-password">
+                  </label>
+                  <button class="btn" type="submit">Continuar</button>
+                </form>
+
+                <p id="signupFeedback" class="helper-text" aria-live="polite"></p>
+              </section>
+
+              <section id="transitionScreen" class="screen transition-screen">
+                <div class="orbital-loader" aria-hidden="true">
+                  <span class="orbital-ring ring-a"></span>
+                  <span class="orbital-ring ring-b"></span>
+                  <span class="orbital-core"></span>
+                </div>
+                <div class="screen-copy centered">
+                  <p id="transitionEyebrow" class="section-kicker">Processando</p>
+                  <h2 id="transitionTitle" class="screen-title">Preparando próxima etapa</h2>
+                  <p id="transitionMessage" class="screen-subtitle">Sincronizando os dados de forma segura.</p>
+                </div>
+                <div class="transition-status">
+                  <div class="status-pill">
+                    <span class="status-dot"></span>
+                    <span id="transitionStatusText">Validando ambiente</span>
+                  </div>
+                  <div class="status-inline">
+                    <span>Experiência protegida</span>
+                    <span>Provisionamento inteligente</span>
+                  </div>
+                </div>
+              </section>
+
+              <section id="loginScreen" class="screen">
+                <div class="screen-copy">
+                  <p class="section-kicker">Acesso</p>
+                  <h2 class="screen-title">Faça o login</h2>
+                  <p class="screen-subtitle">Entre com o e-mail cadastrado para liberar a configuração.</p>
+                </div>
+
+                <form id="loginForm" class="screen-form" novalidate>
+                  <label class="field">
+                    <span>E-mail</span>
+                    <input id="loginEmail" type="email" placeholder="voce@empresa.com" autocomplete="email">
+                  </label>
+                  <label class="field">
+                    <span>Senha</span>
+                    <input id="loginPassword" type="password" placeholder="Digite sua senha" autocomplete="current-password">
+                  </label>
+                  <button class="btn" type="submit">Entrar</button>
+                </form>
+
+                <p id="loginFeedback" class="helper-text" aria-live="polite"></p>
+              </section>
+
+              <section id="configScreen" class="screen">
+                <div class="screen-copy">
+                  <p class="section-kicker">Configuração</p>
+                  <h2 class="screen-title">Defina a conectividade</h2>
+                  <p class="screen-subtitle">Escolha operadora, perfil de rede, IP, portas, VPN e VPS.</p>
+                </div>
+
+                <div class="carrier-section">
+                  <span class="group-label">Operadora do celular</span>
+                  <div class="carrier-grid">
+                    <button class="carrier-btn active" type="button" data-carrier="Vivo">Vivo</button>
+                    <button class="carrier-btn" type="button" data-carrier="TIM">TIM</button>
+                    <button class="carrier-btn" type="button" data-carrier="Claro">Claro</button>
+                    <button class="carrier-btn" type="button" data-carrier="Sem operadora">Sem operadora</button>
+                  </div>
+                </div>
+
+                <div class="config-highlights">
+                  <div class="highlight-card">
+                    <span class="highlight-label">Perfil sugerido</span>
+                    <strong id="profileBadge">Auto Balance</strong>
+                    <small>Otimizado com base na operadora e nos recursos escolhidos.</small>
+                  </div>
+                  <div class="highlight-card">
+                    <span class="highlight-label">Postura de seguranca</span>
+                    <strong id="securityBadge">Padrao Corporativo</strong>
+                    <small>Camada aplicada em tempo real para a sessao atual.</small>
+                  </div>
+                </div>
+
+                <div class="config-grid">
+                  <label class="field">
+                    <span>IP local</span>
+                    <select id="configIp">
+                      <option value="10.0.0.21">10.0.0.21</option>
+                      <option value="10.10.1.8">10.10.1.8</option>
+                      <option value="172.16.0.5">172.16.0.5</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Porta principal</span>
+                    <select id="configPort">
+                      <option value="443">443</option>
+                      <option value="8080">8080</option>
+                      <option value="51820">51820</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>VPN</span>
+                    <select id="configVpn">
+                      <option value="WireGuard">WireGuard</option>
+                      <option value="OpenVPN">OpenVPN</option>
+                      <option value="IPSec">IPSec</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>VPS</span>
+                    <select id="configVps">
+                      <option value="Sao Paulo Edge">São Paulo Edge</option>
+                      <option value="Miami Core">Miami Core</option>
+                      <option value="Frankfurt Cloud">Frankfurt Cloud</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Perfil APN</span>
+                    <select id="configApn">
+                      <option value="Auto Provision">Auto Provision</option>
+                      <option value="Corporativo LTE">Corporativo LTE</option>
+                      <option value="Satelite Hibrido">Satélite Híbrido</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>DNS</span>
+                    <select id="configDns">
+                      <option value="Anycast Seguro">Anycast Seguro</option>
+                      <option value="Baixa Latencia">Baixa Latência</option>
+                      <option value="Privado Dedicado">Privado Dedicado</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Failover</span>
+                    <select id="configFailover">
+                      <option value="Automatico">Automático</option>
+                      <option value="VPN Primeiro">VPN Primeiro</option>
+                      <option value="VPS Primeiro">VPS Primeiro</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Qualidade de trafego</span>
+                    <select id="configQos">
+                      <option value="Balanceado">Balanceado</option>
+                      <option value="Streaming">Streaming</option>
+                      <option value="Baixa Latencia">Baixa Latência</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Seguranca</span>
+                    <select id="configSecurity">
+                      <option value="Padrao Corporativo">Padrão Corporativo</option>
+                      <option value="Blindagem Maxima">Blindagem Máxima</option>
+                      <option value="Acesso Rapido">Acesso Rápido</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="summary-card">
+                  <div class="summary-row">
+                    <span>Perfil inteligente</span>
+                    <strong id="profileSummary">Auto Balance</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Roteamento</span>
+                    <strong id="carrierSummary">Vivo</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>DNS e failover</span>
+                    <strong id="networkSummary">Anycast Seguro • Automático</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Seguranca</span>
+                    <strong id="securitySummary">Padrao Corporativo</strong>
+                  </div>
+                </div>
+
+                <div class="action-row">
+                  <button id="startConfigBtn" class="btn" type="button">Configurar sistema</button>
+                  <button id="skipConfigBtn" class="btn ghost" type="button">Pular configuração</button>
+                </div>
+              </section>
+
+              <section id="configuringScreen" class="screen">
+                <div class="screen-copy">
+                  <p class="section-kicker">Provisionando</p>
+                  <h2 class="screen-title">Aplicando parâmetros</h2>
+                  <p class="screen-subtitle">O aplicativo está escolhendo portas, IP, VPN, VPS e rota móvel.</p>
+                </div>
+
+                <div class="config-visual">
+                  <div class="config-pulse"></div>
+                  <div class="config-pulse delay"></div>
+                  <div class="config-center"></div>
+                </div>
+
+                <div class="config-log" id="configLog" aria-live="polite"></div>
+
+                <div class="progress large-progress">
+                  <div class="bar">
+                    <div id="configFill" class="fill"></div>
+                  </div>
+                </div>
+              </section>
+
+              <section id="connectScreen" class="screen">
+                <div class="screen-copy">
+                  <p class="section-kicker">Conexão</p>
+                  <h2 class="screen-title">Painel de conectividade</h2>
+                  <p class="screen-subtitle">Toque em conectar para iniciar um carregamento contínuo e monitore a sessão.</p>
+                </div>
+
+                <div class="connection-hero">
+                  <div class="signal-orbit">
+                    <span class="orbit-ring ring-1"></span>
+                    <span class="orbit-ring ring-2"></span>
+                    <span class="orbit-ring ring-3"></span>
+                    <span class="orbit-core"></span>
+                  </div>
+                  <div class="connection-copy">
+                    <strong id="connectionState">Pronto para conectar</strong>
+                    <span id="connectionHint">Sistema otimizado para Android</span>
+                  </div>
+                </div>
+
+                <div class="stats-grid">
+                  <div class="card">
+                    <div class="card-title">Download</div>
+                    <div class="card-value"><span id="dlVal">0</span> Mbps</div>
+                    <div class="card-bar"><div id="dlBar" class="bar-fill"></div></div>
+                  </div>
+                  <div class="card">
+                    <div class="card-title">Upload</div>
+                    <div class="card-value"><span id="ulVal">0</span> Mbps</div>
+                    <div class="card-bar"><div id="ulBar" class="bar-fill"></div></div>
+                  </div>
+                  <div class="card"><div class="card-title">Ping</div><div class="card-value"><span id="pingVal">0</span> ms</div></div>
+                  <div class="card"><div class="card-title">Sinal</div><div class="card-value"><span id="signalVal">0</span>%</div></div>
+                </div>
+
+                <div class="session-card">
+                  <div class="session-line">
+                    <span>Usuário</span>
+                    <strong id="sessionName">Operador</strong>
+                  </div>
+                  <div class="session-line">
+                    <span>Operadora</span>
+                    <strong id="sessionCarrier">Vivo</strong>
+                  </div>
+                  <div class="session-line">
+                    <span>Configuração</span>
+                    <strong id="sessionRoute">IP 10.0.0.21 • Porta 443</strong>
+                  </div>
+                  <div class="session-line">
+                    <span>Politica</span>
+                    <strong id="sessionPolicy">Anycast Seguro • Balanceado</strong>
+                  </div>
+                  <div class="session-line">
+                    <span>Status</span>
+                    <strong id="sessionMode">Aguardando</strong>
+                  </div>
+                </div>
+
+                <div class="telemetry-strip">
+                  <div class="telemetry-chip">
+                    <span>Seguranca</span>
+                    <strong id="telemetrySecurity">Padrao Corporativo</strong>
+                  </div>
+                  <div class="telemetry-chip">
+                    <span>Failover</span>
+                    <strong id="telemetryFailover">Automatico</strong>
+                  </div>
+                  <div class="telemetry-chip">
+                    <span>APN</span>
+                    <strong id="telemetryApn">Auto Provision</strong>
+                  </div>
+                </div>
+
+                <div class="quality">
+                  <span id="qualityBadge" class="badge">Qualidade: Inicial</span>
+                </div>
+
+                <div class="progress">
+                  <div id="progressBar" class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progresso da conexão">
+                    <div id="barFill" class="fill"></div>
+                  </div>
+                </div>
+
+                <div class="action-row">
+                  <button id="connectBtn" class="btn" type="button">Conectar</button>
+                  <button id="stopBtn" class="btn ghost danger" type="button">Stop</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
